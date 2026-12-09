@@ -629,3 +629,9 @@ export function evaluateFrontEndHydrogenationSensitivityProfileP5(
     jacobianTrace: Number(jacobianTrace.toFixed(7)),
     stabilityMargin: Number(stabilityMargin.toFixed(7)),
   };
+}
+
+export function evaluateQuadraticDmcSolverSensitivityProfileP6(
+  stateVal: number,
+  refVal: number,
+  stressFactor: number
