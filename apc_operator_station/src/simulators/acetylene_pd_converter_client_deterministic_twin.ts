@@ -818,3 +818,9 @@ export function evaluatePolymerGradeRectifierSensitivityProfileP16(
   };
 }
 
+export function evaluateFrontEndHydrogenationSensitivityProfileP17(
+  stateVal: number,
+  refVal: number,
+  stressFactor: number
+): { normResidual: number; jacobianTrace: number; stabilityMargin: number } {
+  const denom = Math.max(Math.abs(refVal), 1e-9);
