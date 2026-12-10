@@ -560,3 +560,10 @@ export function evaluateSteamQuenchCoolerSensitivityProfileP1(
     normResidual: Number(norm.toFixed(7)),
     jacobianTrace: Number(jacobianTrace.toFixed(7)),
     stabilityMargin: Number(stabilityMargin.toFixed(7)),
+  };
+}
+
+export function evaluateCentrifugalChargeCompSensitivityProfileP2(
+  stateVal: number,
+  refVal: number,
+  stressFactor: number
