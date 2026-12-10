@@ -799,3 +799,9 @@ export function evaluateColdBoxTurboexpanderSensitivityProfileP15(
     jacobianTrace: Number(jacobianTrace.toFixed(7)),
     stabilityMargin: Number(stabilityMargin.toFixed(7)),
   };
+}
+
+export function evaluatePolymerGradeRectifierSensitivityProfileP16(
+  stateVal: number,
+  refVal: number,
+  stressFactor: number
