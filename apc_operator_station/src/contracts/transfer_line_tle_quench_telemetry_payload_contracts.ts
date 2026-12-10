@@ -540,3 +540,13 @@ export class QuadraticDmcSolverDeterministicSimulatorM11S3 {
         redundantChannelHealthy: true,
       };
       results.push(this.stepFilter(pkt));
+    }
+    return results;
+  }
+}
+
+
+export function evaluateSteamQuenchCoolerSensitivityProfileP1(
+  stateVal: number,
+  refVal: number,
+  stressFactor: number
