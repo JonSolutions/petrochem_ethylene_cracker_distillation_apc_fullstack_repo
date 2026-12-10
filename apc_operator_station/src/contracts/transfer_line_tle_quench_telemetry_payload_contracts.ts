@@ -534,3 +534,9 @@ export class QuadraticDmcSolverDeterministicSimulatorM11S3 {
         coil_outlet_cot_celsius: this.setpoint + Math.sin(phase) * this.tolerance * 0.8,
         propylene_ethylene_ratio: this.setpoint * 0.22 + 1.0 + 0.04 * Math.cos(phase),
         overhead_ethylene_loss_ppm: NOMINAL_SETPOINT_B_11 + Math.cos(phase) * 0.450000,
+        steady_state_lp_shadow_usd: 1420.000000 * (1 + 0.002 * Math.sin(phase)),
+        harmonicDistortion: 0.02 + 0.008 * Math.abs(Math.sin(phase)),
+        ambientStressFactor: 1.0 + 0.03 * Math.abs(Math.cos(phase)),
+        redundantChannelHealthy: true,
+      };
+      results.push(this.stepFilter(pkt));
