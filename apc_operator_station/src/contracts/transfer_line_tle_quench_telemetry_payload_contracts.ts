@@ -527,3 +527,10 @@ export class QuadraticDmcSolverDeterministicSimulatorM11S3 {
     const baseEpoch = 1763510000000;
     for (let k = 0; k < steps; k += 1) {
       const phase = k * 0.39;
+      const pkt: MillisecCrackingTubePacket = {
+        packetId: `PETROCHE-${k + 1}`,
+        facilityNodeId: this.nodeId,
+        epochMs: baseEpoch + k * 25,
+        coil_outlet_cot_celsius: this.setpoint + Math.sin(phase) * this.tolerance * 0.8,
+        propylene_ethylene_ratio: this.setpoint * 0.22 + 1.0 + 0.04 * Math.cos(phase),
+        overhead_ethylene_loss_ppm: NOMINAL_SETPOINT_B_11 + Math.cos(phase) * 0.450000,
