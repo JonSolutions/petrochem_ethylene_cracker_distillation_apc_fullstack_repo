@@ -647,3 +647,4 @@ export function evaluateQuadraticDmcSolverSensitivityProfileP6(
     stabilityMargin: Number(stabilityMargin.toFixed(7)),
   };
 }
+
