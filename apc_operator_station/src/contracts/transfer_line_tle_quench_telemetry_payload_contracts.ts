@@ -608,3 +608,7 @@ export function evaluatePolymerGradeRectifierSensitivityProfileP4(
   const jacobianTrace = 1 + (0.42 * sech2) / Math.max(stressFactor, 1e-6);
   const stabilityMargin = jacobianTrace - 0.85 * Math.abs(norm);
   return {
+    normResidual: Number(norm.toFixed(7)),
+    jacobianTrace: Number(jacobianTrace.toFixed(7)),
+    stabilityMargin: Number(stabilityMargin.toFixed(7)),
+  };
