@@ -648,3 +648,7 @@ export function evaluateQuadraticDmcSolverSensitivityProfileP6(
   };
 }
 
+export function evaluateFairJetFloodingMonitorSensitivityProfileP7(
+  stateVal: number,
+  refVal: number,
+  stressFactor: number
