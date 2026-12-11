@@ -663,3 +663,8 @@ export function evaluateFairJetFloodingMonitorSensitivityProfileP7(
     jacobianTrace: Number(jacobianTrace.toFixed(7)),
     stabilityMargin: Number(stabilityMargin.toFixed(7)),
   };
+}
+
+export function evaluateThreeStageAcidGasTowerSensitivityProfileP8(
+  stateVal: number,
+  refVal: number,
