@@ -714,3 +714,9 @@ export function evaluateDilutionSteamRatioLoopSensitivityProfileP10(
     jacobianTrace: Number(jacobianTrace.toFixed(7)),
     stabilityMargin: Number(stabilityMargin.toFixed(7)),
   };
+}
+
+export function evaluateSteamAssistedFlareTipSensitivityProfileP11(
+  stateVal: number,
+  refVal: number,
+  stressFactor: number
