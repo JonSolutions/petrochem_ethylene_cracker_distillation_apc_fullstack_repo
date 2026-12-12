@@ -224,3 +224,4 @@ export class Zeolite3ADehydratorDeterministicSimulatorM17S2 {
   private readonly innovationHistory: number[] = [];
   private consecutiveFaults: number = 0;
   private processedFrames: number = 0;
+  private activeRegime: QuadraticDmcSolverOperationalRegime = "COLD_STANDBY";
