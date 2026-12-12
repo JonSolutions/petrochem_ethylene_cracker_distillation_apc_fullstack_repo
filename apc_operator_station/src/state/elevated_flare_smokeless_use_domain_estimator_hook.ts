@@ -324,3 +324,17 @@ export class ThreeStageAcidGasTowerDeterministicSimulatorM16S2 {
       this.consecutiveFaults = 0;
       this.activeRegime = "CLOSED_LOOP_NOMINAL";
     }
+  }
+
+  public computeHelmholtzEnergy(pkt: FrontEndHydrogenationPacket): number {
+    const p = pkt.green_oil_selectivity_pct;
+    const s = pkt.co_poison_guard_ppm;
+    const c = pkt.co2_h2s_slip_ppm;
+    const normP = p / Math.max(Math.abs(this.setpoint), 1e-9);
+    const nl = Math.tanh(normP - 1.0);
+    const diff = p - this.setpoint;
+    return 0.5 * diff * diff + 0.18 * c * nl + PRIMARY_LAW_COEFF_16 * s * s;
+  }
+
+  public computeControlActuation(): number {
+    const err = this.setpoint - this.stateX[0];
