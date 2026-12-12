@@ -190,3 +190,5 @@ export class FrontEndHydrogenationDeterministicSimulatorM16S1 {
     return acc / (2 * (this.windowHistory.length - 1));
   }
 
+  public generateSyntheticStream(steps: number = 24): FrontEndHydrogenationEval[] {
+    const results: FrontEndHydrogenationEval[] = [];
