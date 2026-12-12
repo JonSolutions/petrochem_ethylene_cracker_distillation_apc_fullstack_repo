@@ -240,3 +240,27 @@ export class ThreeStageAcidGasTowerDeterministicSimulatorM16S2 {
     if (!Number.isFinite(pkt.green_oil_selectivity_pct)) return false;
     if (!Number.isFinite(pkt.co_poison_guard_ppm)) return false;
     if (!Number.isFinite(pkt.co2_h2s_slip_ppm)) return false;
+    if (!Number.isFinite(pkt.net_heating_nhvcz_btu)) return false;
+    if (pkt.harmonicDistortion < 0 || pkt.harmonicDistortion > 1) return false;
+    return pkt.ambientStressFactor > 0;
+  }
+
+  public stepFilter(pkt: FrontEndHydrogenationPacket): FrontEndHydrogenationEval {
+    this.processedFrames += 1;
+    if (!this.validatePacket(pkt)) {
+      this.consecutiveFaults += 1;
+      this.activeRegime = "DEGRADED_FALLBACK";
+      return {
+        nodeId: this.nodeId,
+        epochMs: pkt.epochMs,
+        posteriorEstimate: this.stateX[0],
+        posteriorVelocity: this.stateX[1],
+        innovationResidual: 0,
+        kalmanGain: 0,
+        mahalanobisDistance: 99.9,
+        helmholtzEnergy: 0,
+        controlActuationEffort: 0,
+        allanVariance: this.computeAllanVariance(),
+        activeRegime: this.activeRegime,
+        interlockTripped: true,
+      };
