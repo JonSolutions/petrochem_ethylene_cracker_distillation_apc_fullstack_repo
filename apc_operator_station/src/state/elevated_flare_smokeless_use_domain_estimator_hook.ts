@@ -278,3 +278,4 @@ export class ThreeStageAcidGasTowerDeterministicSimulatorM16S2 {
     const measZ = pkt.green_oil_selectivity_pct;
     const rNoise = Math.max(this.tolerance * (1 + pkt.harmonicDistortion), 1e-7);
     const innov = measZ - predX0;
+    const sCov = predP0 + rNoise;
