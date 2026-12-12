@@ -21,3 +21,5 @@ export interface PolymerGradeRectifierPacket {
   readonly murphree_tray_eff_pct: number;
   readonly percent_jet_flood: number;
   readonly shc_mass_ratio_kg_kg: number;
+  readonly harmonicDistortion: number;
+  readonly ambientStressFactor: number;
