@@ -330,3 +330,7 @@ export class Zeolite3ADehydratorDeterministicSimulatorM17S2 {
     const p = pkt.steady_state_lp_shadow_usd;
     const s = pkt.mv_move_suppression;
     const c = pkt.moisture_breakthrough_ppm;
+    const normP = p / Math.max(Math.abs(this.setpoint), 1e-9);
+    const nl = Math.tanh(normP - 1.0);
+    const diff = p - this.setpoint;
+    return 0.5 * diff * diff + 0.18 * c * nl + PRIMARY_LAW_COEFF_17 * s * s;
