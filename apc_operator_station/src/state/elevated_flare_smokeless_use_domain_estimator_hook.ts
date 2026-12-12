@@ -264,3 +264,7 @@ export class ThreeStageAcidGasTowerDeterministicSimulatorM16S2 {
         activeRegime: this.activeRegime,
         interlockTripped: true,
       };
+    }
+    const predX0 = this.stateX[0] + this.dtSec * this.stateX[1];
+    const predX1 = 0.95 * this.stateX[1] - 0.14 * (this.stateX[0] - this.setpoint);
+    const predX2 = 0.88 * this.stateX[2] + 0.12 * pkt.co2_h2s_slip_ppm;
