@@ -285,3 +285,28 @@ export class ThreeStageAcidGasTowerDeterministicSimulatorM16S2 {
     this.covDiag = [
       Math.max((1 - k0) * predP0, 1e-12),
       Math.max((1 - 0.25 * k1) * predP1, 1e-12),
+      predP2,
+      predP3,
+    ];
+    this.windowHistory.push(measZ);
+    if (this.windowHistory.length > 128) this.windowHistory.shift();
+    this.innovationHistory.push(innov);
+    if (this.innovationHistory.length > 128) this.innovationHistory.shift();
+    const mDist = Math.sqrt((innov * innov) / Math.max(sCov, 1e-12));
+    this.updateRegime(mDist, pkt.redundantChannelHealthy);
+    const energy = this.computeHelmholtzEnergy(pkt);
+    const effort = this.computeControlActuation();
+    return {
+      nodeId: this.nodeId,
+      epochMs: pkt.epochMs,
+      posteriorEstimate: Number(this.stateX[0].toFixed(7)),
+      posteriorVelocity: Number(this.stateX[1].toFixed(7)),
+      innovationResidual: Number(innov.toFixed(7)),
+      kalmanGain: Number(k0.toFixed(7)),
+      mahalanobisDistance: Number(mDist.toFixed(7)),
+      helmholtzEnergy: Number(energy.toFixed(7)),
+      controlActuationEffort: Number(effort.toFixed(7)),
+      allanVariance: Number(this.computeAllanVariance().toFixed(8)),
+      activeRegime: this.activeRegime,
+      interlockTripped: this.activeRegime === "INTERLOCK_SCRAM_LATCHED",
+    };
