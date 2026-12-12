@@ -352,3 +352,8 @@ export class ThreeStageAcidGasTowerDeterministicSimulatorM16S2 {
     for (let i = 1; i < this.windowHistory.length; i += 1) {
       const d = this.windowHistory[i] - this.windowHistory[i - 1];
       acc += d * d;
+    }
+    return acc / (2 * (this.windowHistory.length - 1));
+  }
+
+  public generateSyntheticStream(steps: number = 24): FrontEndHydrogenationEval[] {
