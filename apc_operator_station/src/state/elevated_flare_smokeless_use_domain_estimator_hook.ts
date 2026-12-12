@@ -206,3 +206,18 @@ export class FrontEndHydrogenationDeterministicSimulatorM16S1 {
         harmonicDistortion: 0.02 + 0.008 * Math.abs(Math.sin(phase)),
         ambientStressFactor: 1.0 + 0.03 * Math.abs(Math.cos(phase)),
         redundantChannelHealthy: true,
+      };
+      results.push(this.stepFilter(pkt));
+    }
+    return results;
+  }
+}
+
+export class ThreeStageAcidGasTowerDeterministicSimulatorM16S2 {
+  private readonly nodeId: string;
+  private readonly dtSec: number;
+  private readonly setpoint: number;
+  private readonly tolerance: number;
+  private stateX: [number, number, number, number];
+  private covDiag: [number, number, number, number];
+  private readonly windowHistory: number[] = [];
