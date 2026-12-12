@@ -38,3 +38,8 @@ export interface PolymerGradeRectifierEval {
   readonly controlActuationEffort: number;
   readonly allanVariance: number;
   readonly activeRegime: PolymerGradeRectifierOperationalRegime;
+  readonly interlockTripped: boolean;
+}
+
+export const NOMINAL_SETPOINT_A_15: number = 3.850000;
+export const NOMINAL_TOLERANCE_A_15: number = 0.050000;
