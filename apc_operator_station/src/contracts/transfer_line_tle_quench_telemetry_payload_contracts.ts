@@ -697,3 +697,11 @@ export function evaluateZeolite3ADehydratorSensitivityProfileP9(
     jacobianTrace: Number(jacobianTrace.toFixed(7)),
     stabilityMargin: Number(stabilityMargin.toFixed(7)),
   };
+}
+
+export function evaluateDilutionSteamRatioLoopSensitivityProfileP10(
+  stateVal: number,
+  refVal: number,
+  stressFactor: number
+): { normResidual: number; jacobianTrace: number; stabilityMargin: number } {
+  const denom = Math.max(Math.abs(refVal), 1e-9);
