@@ -11,3 +11,13 @@ export type PolymerGradeRectifierOperationalRegime =
   | "CLOSED_LOOP_NOMINAL"
   | "HIGH_GRADIENT_DAMPING"
   | "DEGRADED_FALLBACK"
+  | "INTERLOCK_SCRAM_LATCHED";
+
+export interface PolymerGradeRectifierPacket {
+  readonly packetId: string;
+  readonly facilityNodeId: string;
+  readonly epochMs: number;
+  readonly reflux_to_feed_ratio: number;
+  readonly murphree_tray_eff_pct: number;
+  readonly percent_jet_flood: number;
+  readonly shc_mass_ratio_kg_kg: number;
