@@ -361,3 +361,15 @@ export class Zeolite3ADehydratorDeterministicSimulatorM17S2 {
     const baseEpoch = 1763510000000;
     for (let k = 0; k < steps; k += 1) {
       const phase = k * 0.39;
+      const pkt: QuadraticDmcSolverPacket = {
+        packetId: `PETROCHE-${k + 1}`,
+        facilityNodeId: this.nodeId,
+        epochMs: baseEpoch + k * 25,
+        steady_state_lp_shadow_usd: this.setpoint + Math.sin(phase) * this.tolerance * 0.8,
+        mv_move_suppression: this.setpoint * 0.22 + 1.0 + 0.04 * Math.cos(phase),
+        moisture_breakthrough_ppm: NOMINAL_SETPOINT_B_17 + Math.cos(phase) * 0.005000,
+        coil_outlet_cot_celsius: 848.000000 * (1 + 0.002 * Math.sin(phase)),
+        harmonicDistortion: 0.02 + 0.008 * Math.abs(Math.sin(phase)),
+        ambientStressFactor: 1.0 + 0.03 * Math.abs(Math.cos(phase)),
+        redundantChannelHealthy: true,
+      };
