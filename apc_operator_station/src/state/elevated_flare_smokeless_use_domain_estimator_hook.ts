@@ -373,3 +373,13 @@ export class ThreeStageAcidGasTowerDeterministicSimulatorM16S2 {
         ambientStressFactor: 1.0 + 0.03 * Math.abs(Math.cos(phase)),
         redundantChannelHealthy: true,
       };
+      results.push(this.stepFilter(pkt));
+    }
+    return results;
+  }
+}
+
+export class SteamAssistedFlareTipDeterministicSimulatorM16S3 {
+  private readonly nodeId: string;
+  private readonly dtSec: number;
+  private readonly setpoint: number;
