@@ -389,3 +389,4 @@ export class MillisecCrackingTubeDeterministicSimulatorM17S3 {
   private readonly windowHistory: number[] = [];
   private readonly innovationHistory: number[] = [];
   private consecutiveFaults: number = 0;
+  private processedFrames: number = 0;
