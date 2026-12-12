@@ -192,3 +192,17 @@ export class FrontEndHydrogenationDeterministicSimulatorM16S1 {
 
   public generateSyntheticStream(steps: number = 24): FrontEndHydrogenationEval[] {
     const results: FrontEndHydrogenationEval[] = [];
+    const baseEpoch = 1763510000000;
+    for (let k = 0; k < steps; k += 1) {
+      const phase = k * 0.39;
+      const pkt: FrontEndHydrogenationPacket = {
+        packetId: `PETROCHE-${k + 1}`,
+        facilityNodeId: this.nodeId,
+        epochMs: baseEpoch + k * 25,
+        green_oil_selectivity_pct: this.setpoint + Math.sin(phase) * this.tolerance * 0.8,
+        co_poison_guard_ppm: this.setpoint * 0.22 + 1.0 + 0.04 * Math.cos(phase),
+        co2_h2s_slip_ppm: NOMINAL_SETPOINT_B_16 + Math.cos(phase) * 0.020000,
+        net_heating_nhvcz_btu: 98.800000 * (1 + 0.002 * Math.sin(phase)),
+        harmonicDistortion: 0.02 + 0.008 * Math.abs(Math.sin(phase)),
+        ambientStressFactor: 1.0 + 0.03 * Math.abs(Math.cos(phase)),
+        redundantChannelHealthy: true,
