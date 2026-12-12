@@ -23,3 +23,11 @@ export interface PolymerGradeRectifierPacket {
   readonly shc_mass_ratio_kg_kg: number;
   readonly harmonicDistortion: number;
   readonly ambientStressFactor: number;
+  readonly redundantChannelHealthy: boolean;
+}
+
+export interface PolymerGradeRectifierEval {
+  readonly nodeId: string;
+  readonly epochMs: number;
+  readonly posteriorEstimate: number;
+  readonly posteriorVelocity: number;
