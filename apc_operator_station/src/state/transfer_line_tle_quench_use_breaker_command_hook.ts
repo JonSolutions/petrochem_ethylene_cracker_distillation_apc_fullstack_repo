@@ -225,3 +225,16 @@ export class Zeolite3ADehydratorDeterministicSimulatorM17S2 {
   private consecutiveFaults: number = 0;
   private processedFrames: number = 0;
   private activeRegime: QuadraticDmcSolverOperationalRegime = "COLD_STANDBY";
+
+  constructor(nodeId: string, dtSec: number = 0.005) {
+    this.nodeId = nodeId;
+    this.dtSec = Math.max(dtSec, 1e-5);
+    this.setpoint = 0.150000;
+    this.tolerance = 0.005000;
+    this.stateX = [0.150000, 0.0, 0.022500, 1.0];
+    this.covDiag = [0.005000, 0.002500, 0.004000, 0.01];
+  }
+
+  public validatePacket(pkt: QuadraticDmcSolverPacket): boolean {
+    if (pkt.epochMs <= 0) return false;
+    if (!Number.isFinite(pkt.steady_state_lp_shadow_usd)) return false;
