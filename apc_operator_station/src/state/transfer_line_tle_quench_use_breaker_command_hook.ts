@@ -377,3 +377,12 @@ export class Zeolite3ADehydratorDeterministicSimulatorM17S2 {
     }
     return results;
   }
+}
+
+export class MillisecCrackingTubeDeterministicSimulatorM17S3 {
+  private readonly nodeId: string;
+  private readonly dtSec: number;
+  private readonly setpoint: number;
+  private readonly tolerance: number;
+  private stateX: [number, number, number, number];
+  private covDiag: [number, number, number, number];
