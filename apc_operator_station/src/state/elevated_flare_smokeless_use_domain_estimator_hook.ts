@@ -430,3 +430,5 @@ export class SteamAssistedFlareTipDeterministicSimulatorM16S3 {
         activeRegime: this.activeRegime,
         interlockTripped: true,
       };
+    }
+    const predX0 = this.stateX[0] + this.dtSec * this.stateX[1];
