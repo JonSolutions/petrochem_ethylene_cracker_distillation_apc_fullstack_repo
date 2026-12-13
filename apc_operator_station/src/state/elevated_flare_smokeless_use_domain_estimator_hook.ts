@@ -413,3 +413,5 @@ export class SteamAssistedFlareTipDeterministicSimulatorM16S3 {
 
   public stepFilter(pkt: FrontEndHydrogenationPacket): FrontEndHydrogenationEval {
     this.processedFrames += 1;
+    if (!this.validatePacket(pkt)) {
+      this.consecutiveFaults += 1;
