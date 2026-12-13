@@ -409,3 +409,7 @@ export class SteamAssistedFlareTipDeterministicSimulatorM16S3 {
     if (!Number.isFinite(pkt.net_heating_nhvcz_btu)) return false;
     if (pkt.harmonicDistortion < 0 || pkt.harmonicDistortion > 1) return false;
     return pkt.ambientStressFactor > 0;
+  }
+
+  public stepFilter(pkt: FrontEndHydrogenationPacket): FrontEndHydrogenationEval {
+    this.processedFrames += 1;
