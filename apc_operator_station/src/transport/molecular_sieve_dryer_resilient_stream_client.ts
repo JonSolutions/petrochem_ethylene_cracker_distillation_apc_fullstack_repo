@@ -55,3 +55,9 @@ export class PolymerGradeRectifierDeterministicSimulatorM15S1 {
   private stateX: [number, number, number, number];
   private covDiag: [number, number, number, number];
   private readonly windowHistory: number[] = [];
+  private readonly innovationHistory: number[] = [];
+  private consecutiveFaults: number = 0;
+  private processedFrames: number = 0;
+  private activeRegime: PolymerGradeRectifierOperationalRegime = "COLD_STANDBY";
+
+  constructor(nodeId: string, dtSec: number = 0.005) {
