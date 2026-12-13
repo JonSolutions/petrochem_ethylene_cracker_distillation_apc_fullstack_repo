@@ -403,3 +403,4 @@ export class SteamAssistedFlareTipDeterministicSimulatorM16S3 {
 
   public validatePacket(pkt: FrontEndHydrogenationPacket): boolean {
     if (pkt.epochMs <= 0) return false;
+    if (!Number.isFinite(pkt.green_oil_selectivity_pct)) return false;
