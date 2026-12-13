@@ -435,3 +435,7 @@ export class MillisecCrackingTubeDeterministicSimulatorM17S3 {
     const predX1 = 0.95 * this.stateX[1] - 0.14 * (this.stateX[0] - this.setpoint);
     const predX2 = 0.88 * this.stateX[2] + 0.12 * pkt.moisture_breakthrough_ppm;
     const dampX3 = this.stateX[3] * (1 - 0.01 * pkt.harmonicDistortion);
+    const predX3 = Math.max(0.05, Math.min(2.5, dampX3));
+    const qNoise = Math.max(this.tolerance * 0.04, 1e-8);
+    const predP0 = this.covDiag[0] + this.dtSec * this.covDiag[1] + qNoise;
+    const predP1 = this.covDiag[1] * 0.94 + qNoise;
