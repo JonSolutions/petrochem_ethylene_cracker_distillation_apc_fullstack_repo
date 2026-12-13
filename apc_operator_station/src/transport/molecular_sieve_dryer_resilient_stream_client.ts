@@ -43,3 +43,15 @@ export interface PolymerGradeRectifierEval {
 
 export const NOMINAL_SETPOINT_A_15: number = 3.850000;
 export const NOMINAL_TOLERANCE_A_15: number = 0.050000;
+export const NOMINAL_SETPOINT_B_15: number = 78.500000;
+export const PRIMARY_LAW_COEFF_15: number = 8.40000000e+01;
+export const SECONDARY_LAW_COEFF_15: number = 7.85000000e+01;
+
+export class PolymerGradeRectifierDeterministicSimulatorM15S1 {
+  private readonly nodeId: string;
+  private readonly dtSec: number;
+  private readonly setpoint: number;
+  private readonly tolerance: number;
+  private stateX: [number, number, number, number];
+  private covDiag: [number, number, number, number];
+  private readonly windowHistory: number[] = [];
