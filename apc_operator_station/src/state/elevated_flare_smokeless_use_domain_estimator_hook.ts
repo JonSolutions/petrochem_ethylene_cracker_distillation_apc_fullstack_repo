@@ -491,3 +491,9 @@ export class SteamAssistedFlareTipDeterministicSimulatorM16S3 {
       this.activeRegime = "CLOSED_LOOP_NOMINAL";
     }
   }
+
+  public computeHelmholtzEnergy(pkt: FrontEndHydrogenationPacket): number {
+    const p = pkt.green_oil_selectivity_pct;
+    const s = pkt.co_poison_guard_ppm;
+    const c = pkt.co2_h2s_slip_ppm;
+    const normP = p / Math.max(Math.abs(this.setpoint), 1e-9);
