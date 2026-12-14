@@ -444,3 +444,20 @@ export class MillisecCrackingTubeDeterministicSimulatorM17S3 {
     const measZ = pkt.steady_state_lp_shadow_usd;
     const rNoise = Math.max(this.tolerance * (1 + pkt.harmonicDistortion), 1e-7);
     const innov = measZ - predX0;
+    const sCov = predP0 + rNoise;
+    const k0 = predP0 / sCov;
+    const k1 = (0.25 * predP1) / sCov;
+    this.stateX = [predX0 + k0 * innov, predX1 + k1 * innov, predX2, predX3];
+    this.covDiag = [
+      Math.max((1 - k0) * predP0, 1e-12),
+      Math.max((1 - 0.25 * k1) * predP1, 1e-12),
+      predP2,
+      predP3,
+    ];
+    this.windowHistory.push(measZ);
+    if (this.windowHistory.length > 128) this.windowHistory.shift();
+    this.innovationHistory.push(innov);
+    if (this.innovationHistory.length > 128) this.innovationHistory.shift();
+    const mDist = Math.sqrt((innov * innov) / Math.max(sCov, 1e-12));
+    this.updateRegime(mDist, pkt.redundantChannelHealthy);
+    const energy = this.computeHelmholtzEnergy(pkt);
