@@ -613,3 +613,8 @@ export function evaluatePolymerGradeRectifierSensitivityProfileP4(
     stabilityMargin: Number(stabilityMargin.toFixed(7)),
   };
 }
+
+export function evaluateFrontEndHydrogenationSensitivityProfileP5(
+  stateVal: number,
+  refVal: number,
+  stressFactor: number
