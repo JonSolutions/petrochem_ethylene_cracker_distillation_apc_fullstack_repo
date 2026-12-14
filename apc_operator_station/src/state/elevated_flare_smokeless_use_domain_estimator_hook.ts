@@ -460,3 +460,4 @@ export class SteamAssistedFlareTipDeterministicSimulatorM16S3 {
     if (this.innovationHistory.length > 128) this.innovationHistory.shift();
     const mDist = Math.sqrt((innov * innov) / Math.max(sCov, 1e-12));
     this.updateRegime(mDist, pkt.redundantChannelHealthy);
+    const energy = this.computeHelmholtzEnergy(pkt);
