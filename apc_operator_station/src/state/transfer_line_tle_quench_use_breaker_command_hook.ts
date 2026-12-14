@@ -646,3 +646,4 @@ export function evaluateQuadraticDmcSolverSensitivityProfileP6(
     jacobianTrace: Number(jacobianTrace.toFixed(7)),
     stabilityMargin: Number(stabilityMargin.toFixed(7)),
   };
+}
