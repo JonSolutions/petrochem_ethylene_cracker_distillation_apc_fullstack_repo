@@ -489,3 +489,5 @@ export class SteamAssistedFlareTipDeterministicSimulatorM16S3 {
     } else {
       this.consecutiveFaults = 0;
       this.activeRegime = "CLOSED_LOOP_NOMINAL";
+    }
+  }
