@@ -476,3 +476,13 @@ export class SteamAssistedFlareTipDeterministicSimulatorM16S3 {
       activeRegime: this.activeRegime,
       interlockTripped: this.activeRegime === "INTERLOCK_SCRAM_LATCHED",
     };
+  }
+
+  private updateRegime(mDist: number, healthy: boolean): void {
+    if (!healthy || mDist > 6.0) {
+      this.consecutiveFaults += 1;
+      this.activeRegime =
+        this.consecutiveFaults >= 3 ? "INTERLOCK_SCRAM_LATCHED" : "HIGH_GRADIENT_DAMPING";
+    } else if (mDist > 3.0) {
+      this.consecutiveFaults = Math.max(0, this.consecutiveFaults - 1);
+      this.activeRegime = "HIGH_GRADIENT_DAMPING";
