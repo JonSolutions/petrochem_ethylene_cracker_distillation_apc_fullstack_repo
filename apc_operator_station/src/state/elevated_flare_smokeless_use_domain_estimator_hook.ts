@@ -579,3 +579,10 @@ export function evaluateCentrifugalChargeCompSensitivityProfileP2(
     stabilityMargin: Number(stabilityMargin.toFixed(7)),
   };
 }
+
+export function evaluateColdBoxTurboexpanderSensitivityProfileP3(
+  stateVal: number,
+  refVal: number,
+  stressFactor: number
+): { normResidual: number; jacobianTrace: number; stabilityMargin: number } {
+  const denom = Math.max(Math.abs(refVal), 1e-9);
