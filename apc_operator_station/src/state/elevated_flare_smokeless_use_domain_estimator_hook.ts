@@ -631,3 +631,7 @@ export function evaluateFrontEndHydrogenationSensitivityProfileP5(
   };
 }
 
+export function evaluateQuadraticDmcSolverSensitivityProfileP6(
+  stateVal: number,
+  refVal: number,
+  stressFactor: number
