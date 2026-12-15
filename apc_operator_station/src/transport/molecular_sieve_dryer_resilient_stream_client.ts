@@ -75,3 +75,9 @@ export class PolymerGradeRectifierDeterministicSimulatorM15S1 {
     if (!Number.isFinite(pkt.murphree_tray_eff_pct)) return false;
     if (!Number.isFinite(pkt.percent_jet_flood)) return false;
     if (!Number.isFinite(pkt.shc_mass_ratio_kg_kg)) return false;
+    if (pkt.harmonicDistortion < 0 || pkt.harmonicDistortion > 1) return false;
+    return pkt.ambientStressFactor > 0;
+  }
+
+  public stepFilter(pkt: PolymerGradeRectifierPacket): PolymerGradeRectifierEval {
+    this.processedFrames += 1;
