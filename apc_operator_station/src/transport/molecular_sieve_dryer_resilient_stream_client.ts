@@ -61,3 +61,17 @@ export class PolymerGradeRectifierDeterministicSimulatorM15S1 {
   private activeRegime: PolymerGradeRectifierOperationalRegime = "COLD_STANDBY";
 
   constructor(nodeId: string, dtSec: number = 0.005) {
+    this.nodeId = nodeId;
+    this.dtSec = Math.max(dtSec, 1e-5);
+    this.setpoint = 3.850000;
+    this.tolerance = 0.050000;
+    this.stateX = [3.850000, 0.0, 0.577500, 1.0];
+    this.covDiag = [0.050000, 0.025000, 0.040000, 0.01];
+  }
+
+  public validatePacket(pkt: PolymerGradeRectifierPacket): boolean {
+    if (pkt.epochMs <= 0) return false;
+    if (!Number.isFinite(pkt.reflux_to_feed_ratio)) return false;
+    if (!Number.isFinite(pkt.murphree_tray_eff_pct)) return false;
+    if (!Number.isFinite(pkt.percent_jet_flood)) return false;
+    if (!Number.isFinite(pkt.shc_mass_ratio_kg_kg)) return false;
