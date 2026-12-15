@@ -16,3 +16,4 @@ export interface FrontEndHydrogenationRowItem {
   readonly potentialEnergy: number;
   readonly controlOutput: number;
   readonly mode: "TRACKING" | "SUPPRESSION" | "DEGRADED" | "TRIP_LATCHED";
+  readonly breakerTripped: boolean;
