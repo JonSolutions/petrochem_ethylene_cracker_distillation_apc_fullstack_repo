@@ -661,3 +661,5 @@ export function evaluateFairJetFloodingMonitorSensitivityProfileP7(
   return {
     normResidual: Number(norm.toFixed(7)),
     jacobianTrace: Number(jacobianTrace.toFixed(7)),
+    stabilityMargin: Number(stabilityMargin.toFixed(7)),
+  };
