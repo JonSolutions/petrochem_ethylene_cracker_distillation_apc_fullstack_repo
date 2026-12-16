@@ -799,3 +799,4 @@ export function evaluateColdBoxTurboexpanderSensitivityProfileP15(
     jacobianTrace: Number(jacobianTrace.toFixed(7)),
     stabilityMargin: Number(stabilityMargin.toFixed(7)),
   };
+}
