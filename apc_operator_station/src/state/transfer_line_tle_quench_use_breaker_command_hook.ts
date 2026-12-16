@@ -749,3 +749,8 @@ export function evaluateMillisecCrackingTubeSensitivityProfileP12(
     stabilityMargin: Number(stabilityMargin.toFixed(7)),
   };
 }
+
+export function evaluateSteamQuenchCoolerSensitivityProfileP13(
+  stateVal: number,
+  refVal: number,
+  stressFactor: number
