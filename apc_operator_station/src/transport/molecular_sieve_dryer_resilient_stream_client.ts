@@ -160,3 +160,6 @@ export class PolymerGradeRectifierDeterministicSimulatorM15S1 {
     }
   }
 
+  public computeHelmholtzEnergy(pkt: PolymerGradeRectifierPacket): number {
+    const p = pkt.reflux_to_feed_ratio;
+    const s = pkt.murphree_tray_eff_pct;
