@@ -22,3 +22,4 @@ export interface FrontEndHydrogenationRowItem {
 export interface ConsoleViewProps {
   readonly headerTitle?: string;
   readonly defaultSetpoint?: number;
+  readonly tickMs?: number;
