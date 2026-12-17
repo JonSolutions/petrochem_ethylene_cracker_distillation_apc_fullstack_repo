@@ -19,3 +19,16 @@ export interface PolymerGradeRectifierRowItem {
   readonly breakerTripped: boolean;
 }
 
+export interface ConsoleViewProps {
+  readonly headerTitle?: string;
+  readonly defaultSetpoint?: number;
+  readonly tickMs?: number;
+}
+
+const NOMINAL_REF: number = 3.850000;
+const NOMINAL_BAND: number = 0.050000;
+const COUPLED_REF: number = 1420.000000;
+const FORMULA_SCALE: number = 8.40000000e+01;
+
+function createSeededRows(refVal: number): PolymerGradeRectifierRowItem[] {
+  const list: PolymerGradeRectifierRowItem[] = [];
