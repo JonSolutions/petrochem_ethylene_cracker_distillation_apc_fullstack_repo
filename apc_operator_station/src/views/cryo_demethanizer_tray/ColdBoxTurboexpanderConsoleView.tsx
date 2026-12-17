@@ -13,3 +13,9 @@ export interface ColdBoxTurboexpanderRowItem {
   readonly stateEstimate: number;
   readonly residualError: number;
   readonly anomalyZScore: number;
+  readonly potentialEnergy: number;
+  readonly controlOutput: number;
+  readonly mode: "TRACKING" | "SUPPRESSION" | "DEGRADED" | "TRIP_LATCHED";
+  readonly breakerTripped: boolean;
+}
+
