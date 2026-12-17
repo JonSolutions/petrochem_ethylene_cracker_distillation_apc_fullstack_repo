@@ -833,3 +833,13 @@ export function evaluateFrontEndHydrogenationSensitivityProfileP17(
     jacobianTrace: Number(jacobianTrace.toFixed(7)),
     stabilityMargin: Number(stabilityMargin.toFixed(7)),
   };
+}
+
+export function evaluateQuadraticDmcSolverSensitivityProfileP18(
+  stateVal: number,
+  refVal: number,
+  stressFactor: number
+): { normResidual: number; jacobianTrace: number; stabilityMargin: number } {
+  const denom = Math.max(Math.abs(refVal), 1e-9);
+  const norm = (stateVal - refVal) / denom;
+  const sech2 = 1 - Math.tanh(norm) ** 2;
