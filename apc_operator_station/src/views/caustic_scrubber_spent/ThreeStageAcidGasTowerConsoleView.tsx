@@ -18,3 +18,6 @@ export interface ThreeStageAcidGasTowerRowItem {
   readonly mode: "TRACKING" | "SUPPRESSION" | "DEGRADED" | "TRIP_LATCHED";
   readonly breakerTripped: boolean;
 }
+
+export interface ConsoleViewProps {
+  readonly headerTitle?: string;
