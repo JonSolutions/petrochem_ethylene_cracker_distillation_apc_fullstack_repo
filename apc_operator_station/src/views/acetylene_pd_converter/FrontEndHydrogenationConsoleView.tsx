@@ -17,3 +17,8 @@ export interface FrontEndHydrogenationRowItem {
   readonly controlOutput: number;
   readonly mode: "TRACKING" | "SUPPRESSION" | "DEGRADED" | "TRIP_LATCHED";
   readonly breakerTripped: boolean;
+}
+
+export interface ConsoleViewProps {
+  readonly headerTitle?: string;
+  readonly defaultSetpoint?: number;
