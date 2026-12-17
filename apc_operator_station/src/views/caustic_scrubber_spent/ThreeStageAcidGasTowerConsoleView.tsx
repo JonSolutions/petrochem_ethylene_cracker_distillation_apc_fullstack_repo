@@ -8,3 +8,6 @@ export interface ThreeStageAcidGasTowerRowItem {
   readonly capturedMs: number;
   readonly co2_h2s_slip_ppm: number;
   readonly naoh_strength_wt_pct: number;
+  readonly shc_mass_ratio_kg_kg: number;
+  readonly tle_fouling_dp_bar: number;
+  readonly stateEstimate: number;
