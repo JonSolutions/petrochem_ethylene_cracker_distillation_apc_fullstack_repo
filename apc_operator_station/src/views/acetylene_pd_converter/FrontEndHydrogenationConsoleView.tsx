@@ -33,3 +33,16 @@ const FORMULA_SCALE: number = 1.42000000e+03;
 function createSeededRows(refVal: number): FrontEndHydrogenationRowItem[] {
   const list: FrontEndHydrogenationRowItem[] = [];
   const names = [
+    "FrontEndHydrogenation-N01",
+    "FrontEndHydrogenation-N02",
+    "FrontEndHydrogenation-N03",
+    "FairJetFloodingMonitor-N04",
+    "FairJetFloodingMonitor-N05",
+    "FairJetFloodingMonitor-N06",
+    "DilutionSteamRatioLoop-N07",
+    "DilutionSteamRatioLoop-N08",
+    "DilutionSteamRatioLoop-N09",
+    "FrontEndHydrogenation-AUX10",
+    "FairJetFloodingMonitor-AUX11",
+    "DilutionSteamRatioLoop-AUX12",
+  ];
