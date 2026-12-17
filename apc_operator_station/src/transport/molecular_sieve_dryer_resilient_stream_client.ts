@@ -186,3 +186,12 @@ export class PolymerGradeRectifierDeterministicSimulatorM15S1 {
     for (let i = 1; i < this.windowHistory.length; i += 1) {
       const d = this.windowHistory[i] - this.windowHistory[i - 1];
       acc += d * d;
+    }
+    return acc / (2 * (this.windowHistory.length - 1));
+  }
+
+  public generateSyntheticStream(steps: number = 24): PolymerGradeRectifierEval[] {
+    const results: PolymerGradeRectifierEval[] = [];
+    const baseEpoch = 1763510000000;
+    for (let k = 0; k < steps; k += 1) {
+      const phase = k * 0.39;
