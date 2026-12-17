@@ -7,3 +7,9 @@ export interface ColdBoxTurboexpanderRowItem {
   readonly moduleName: string;
   readonly capturedMs: number;
   readonly overhead_ethylene_loss_ppm: number;
+  readonly joule_thomson_reflux_c: number;
+  readonly green_oil_selectivity_pct: number;
+  readonly co2_h2s_slip_ppm: number;
+  readonly stateEstimate: number;
+  readonly residualError: number;
+  readonly anomalyZScore: number;
