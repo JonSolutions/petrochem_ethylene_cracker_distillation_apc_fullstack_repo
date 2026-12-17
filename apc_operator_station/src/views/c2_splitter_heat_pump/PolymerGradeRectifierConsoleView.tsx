@@ -32,3 +32,18 @@ const FORMULA_SCALE: number = 8.40000000e+01;
 
 function createSeededRows(refVal: number): PolymerGradeRectifierRowItem[] {
   const list: PolymerGradeRectifierRowItem[] = [];
+  const names = [
+    "PolymerGradeRectifier-N01",
+    "PolymerGradeRectifier-N02",
+    "PolymerGradeRectifier-N03",
+    "QuadraticDmcSolver-N04",
+    "QuadraticDmcSolver-N05",
+    "QuadraticDmcSolver-N06",
+    "Zeolite3ADehydrator-N07",
+    "Zeolite3ADehydrator-N08",
+    "Zeolite3ADehydrator-N09",
+    "PolymerGradeRectifier-AUX10",
+    "QuadraticDmcSolver-AUX11",
+    "Zeolite3ADehydrator-AUX12",
+  ];
+  const t0 = 1763620000000;
