@@ -47,3 +47,7 @@ function createSeededRows(refVal: number): PolymerGradeRectifierRowItem[] {
     "Zeolite3ADehydrator-AUX12",
   ];
   const t0 = 1763620000000;
+  for (let i = 0; i < names.length; i += 1) {
+    const ang = i * 0.54;
+    const v1 = refVal + Math.sin(ang) * NOMINAL_BAND * 0.82;
+    const v2 = Math.abs(refVal) * 0.18 + 1.0 + 0.04 * Math.cos(ang);
