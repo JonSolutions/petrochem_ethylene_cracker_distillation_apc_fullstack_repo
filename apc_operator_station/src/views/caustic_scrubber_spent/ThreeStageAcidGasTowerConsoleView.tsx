@@ -11,3 +11,10 @@ export interface ThreeStageAcidGasTowerRowItem {
   readonly shc_mass_ratio_kg_kg: number;
   readonly tle_fouling_dp_bar: number;
   readonly stateEstimate: number;
+  readonly residualError: number;
+  readonly anomalyZScore: number;
+  readonly potentialEnergy: number;
+  readonly controlOutput: number;
+  readonly mode: "TRACKING" | "SUPPRESSION" | "DEGRADED" | "TRIP_LATCHED";
+  readonly breakerTripped: boolean;
+}
