@@ -168,3 +168,9 @@ export class PolymerGradeRectifierDeterministicSimulatorM15S1 {
     const nl = Math.tanh(normP - 1.0);
     const diff = p - this.setpoint;
     return 0.5 * diff * diff + 0.18 * c * nl + PRIMARY_LAW_COEFF_15 * s * s;
+  }
+
+  public computeControlActuation(): number {
+    const err = this.setpoint - this.stateX[0];
+    const vel = this.stateX[1];
+    const tail = this.innovationHistory.slice(-16);
