@@ -141,3 +141,12 @@ export class PolymerGradeRectifierDeterministicSimulatorM15S1 {
       helmholtzEnergy: Number(energy.toFixed(7)),
       controlActuationEffort: Number(effort.toFixed(7)),
       allanVariance: Number(this.computeAllanVariance().toFixed(8)),
+      activeRegime: this.activeRegime,
+      interlockTripped: this.activeRegime === "INTERLOCK_SCRAM_LATCHED",
+    };
+  }
+
+  private updateRegime(mDist: number, healthy: boolean): void {
+    if (!healthy || mDist > 6.0) {
+      this.consecutiveFaults += 1;
+      this.activeRegime =
