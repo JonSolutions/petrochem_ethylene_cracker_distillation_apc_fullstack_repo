@@ -165,3 +165,6 @@ export class PolymerGradeRectifierDeterministicSimulatorM15S1 {
     const s = pkt.murphree_tray_eff_pct;
     const c = pkt.percent_jet_flood;
     const normP = p / Math.max(Math.abs(this.setpoint), 1e-9);
+    const nl = Math.tanh(normP - 1.0);
+    const diff = p - this.setpoint;
+    return 0.5 * diff * diff + 0.18 * c * nl + PRIMARY_LAW_COEFF_15 * s * s;
